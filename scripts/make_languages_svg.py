@@ -82,35 +82,37 @@ def paginate(url: str, token: str | None) -> tuple[list[dict], bool]:
     return items, True
 
 
-def list_owned_repos(login: str, token: str | None) -> tuple[list[dict], bool]:
+def filter_owned(repos: list[dict], login: str) -> list[dict]:
+    return [
+        r
+        for r in repos
+        if not r.get("fork") and r.get("owner", {}).get("login") == login
+    ]
+
+
+def list_owned_repos(login: str, token: str | None) -> tuple[list[tuple[dict, str | None]], bool]:
     if token:
         repos, ok = paginate(
             "https://api.github.com/user/repos?affiliation=owner",
             token,
         )
-        if not ok:
-            return [], False
-        return [
-            r
-            for r in repos
-            if not r.get("fork") and r.get("owner", {}).get("login") == login
-        ], True
+        if ok:
+            return [(r, token) for r in filter_owned(repos, login)], True
+
     repos, ok = paginate(
         f"https://api.github.com/users/{urllib.parse.quote(login)}/repos",
         None,
     )
     if not ok:
         return [], False
-    return [
-        r for r in repos if not r.get("fork") and r.get("owner", {}).get("login") == login
-    ], True
+    return [(r, None) for r in filter_owned(repos, login)], True
 
 
-def repo_languages(full_name: str, token: str | None) -> dict[str, int] | None:
+def repo_languages(full_name: str, token: str | None) -> tuple[int, dict[str, int]]:
     status, body = api_get(f"https://api.github.com/repos/{full_name}/languages", token)
     if status != 200:
-        return None
-    return json.loads(body.decode())
+        return status, {}
+    return status, json.loads(body.decode())
 
 
 def render_svg(top: list[tuple[str, int]]) -> str:
@@ -142,35 +144,22 @@ def render_svg(top: list[tuple[str, int]]) -> str:
 
 
 def main() -> int:
-    pandaero_token = os.environ.get("PANDAERO_TOKEN") or None
-    celestial_token = os.environ.get("CELESTIAL_FIX_TOKEN") or None
-    no_tokens = not pandaero_token and not celestial_token
-
     all_repos: list[tuple[dict, str | None]] = []
-    any_list_ok = False
-    any_list_fail = False
 
     for login, env_key in ACCOUNTS:
         token = os.environ.get(env_key) or None
         repos, ok = list_owned_repos(login, token)
-        if ok:
-            any_list_ok = True
-            for r in repos:
-                all_repos.append((r, token))
-        else:
-            any_list_fail = True
-
-    if no_tokens and any_list_fail and not any_list_ok:
-        print("unchanged")
-        return 0
-
-    if not all_repos:
-        print("unchanged")
-        return 0
+        if not ok:
+            print("unchanged")
+            return 0
+        all_repos.extend(repos)
 
     tot: collections.Counter[str] = collections.Counter()
-    for repo, token in all_repos:
-        langs = repo_languages(repo["full_name"], token)
+    for repo, lang_token in all_repos:
+        status, langs = repo_languages(repo["full_name"], lang_token)
+        if status != 200:
+            print("unchanged")
+            return 0
         if not langs:
             continue
         for lang, nbytes in langs.items():
