@@ -2,7 +2,7 @@
 
 **Aerospace engineer and software developer in Santiago, Chile.**
 
-I trained in aerospace engineering at Bristol, worked on aeroelastic tooling for an eVTOL programme at Lilium, and now build and run aviation and engineering software from Santiago, Chile, through [Heavenly Tech](https://heavenly.cl). Most of what I ship is a Rust service in a Docker container with a TypeScript front end, deployed on servers I look after myself.
+I trained in aerospace engineering at Bristol, worked on flight sciences tooling for an eVTOL programme at Lilium (Germany), and now build and run a variety of software from Santiago, Chile, through [Heavenly Tech](https://heavenly.cl). Most of what I ship is a Rust service in a Docker container with a TypeScript front end, deployed on servers I look after myself.
 
 I'm most useful on CFD, simulation and aerospace software work, and on contract projects where the numbers on the screen have to be right.
 
