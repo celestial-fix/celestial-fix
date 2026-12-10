@@ -22,12 +22,6 @@ Aerospace software tools. The map of aerospace software: CFD, flight dynamics, o
 
 [aerotoolkit.dev](https://aerotoolkit.dev)
 
-### [Heavenly Weather](https://weather.heavenly.cl)
-
-Chile-first aviation weather desk: METAR, TAF, route GRAMET, GAMET-style bulletins, WRF and GFS point forecasts, synoptic charts and a Cesium 3D view. The `/andes` viewer estimates cloud ceilings over the terrain around Santiago from several models and checks them against METARs. Rust (Axum) backend, TypeScript front end.
-
-[weather.heavenly.cl](https://weather.heavenly.cl) · [source](https://github.com/heavenly-tech/weather)
-
 ### [flight_vis](https://flight.heavenly.cl)
 
 3D viewer for IGC and GPX tracks on a terrain globe: altitude-, speed- or climb-coloured path, replay, trim, event tags and shareable links, plus a registry for flying clubs. Axum API in Rust, Vite and CesiumJS on the front.
