@@ -3,17 +3,17 @@
 <text x="25" y="35" font-size="18" font-weight="600" fill="#2f80ed">Languages</text>
 <text x="375" y="35" font-size="11" fill="#858585" text-anchor="end">celestial-fix · pandaero</text>
 <clipPath id="c"><rect x="25" y="52" width="350" height="8" rx="4"/></clipPath><g clip-path="url(#c)">
-<rect x="25.00" y="52" width="80.07" height="8" fill="#dea584"/>
-<rect x="104.57" y="52" width="71.62" height="8" fill="#999"/>
-<rect x="175.69" y="52" width="55.27" height="8" fill="#3178c6"/>
-<rect x="230.46" y="52" width="51.04" height="8" fill="#3572A5"/>
-<rect x="281.00" y="52" width="50.49" height="8" fill="#f1e05a"/>
-<rect x="330.99" y="52" width="44.51" height="8" fill="#555555"/>
+<rect x="25.00" y="52" width="81.75" height="8" fill="#dea584"/>
+<rect x="106.25" y="52" width="70.45" height="8" fill="#999"/>
+<rect x="176.20" y="52" width="55.25" height="8" fill="#3178c6"/>
+<rect x="230.95" y="52" width="51.55" height="8" fill="#f1e05a"/>
+<rect x="282.00" y="52" width="50.21" height="8" fill="#3572A5"/>
+<rect x="331.71" y="52" width="43.79" height="8" fill="#555555"/>
 </g>
-<circle cx="30" cy="81" r="5" fill="#dea584"/><text x="41" y="85" font-size="12" fill="#434d58">Rust 22.7%</text>
-<circle cx="205" cy="81" r="5" fill="#999"/><text x="216" y="85" font-size="12" fill="#434d58">GDScript 20.3%</text>
+<circle cx="30" cy="81" r="5" fill="#dea584"/><text x="41" y="85" font-size="12" fill="#434d58">Rust 23.2%</text>
+<circle cx="205" cy="81" r="5" fill="#999"/><text x="216" y="85" font-size="12" fill="#434d58">GDScript 20.0%</text>
 <circle cx="30" cy="106" r="5" fill="#3178c6"/><text x="41" y="110" font-size="12" fill="#434d58">TypeScript 15.6%</text>
-<circle cx="205" cy="106" r="5" fill="#3572A5"/><text x="216" y="110" font-size="12" fill="#434d58">Python 14.4%</text>
-<circle cx="30" cy="131" r="5" fill="#f1e05a"/><text x="41" y="135" font-size="12" fill="#434d58">JavaScript 14.3%</text>
-<circle cx="205" cy="131" r="5" fill="#555555"/><text x="216" y="135" font-size="12" fill="#434d58">C 12.6%</text>
+<circle cx="205" cy="106" r="5" fill="#f1e05a"/><text x="216" y="110" font-size="12" fill="#434d58">JavaScript 14.6%</text>
+<circle cx="30" cy="131" r="5" fill="#3572A5"/><text x="41" y="135" font-size="12" fill="#434d58">Python 14.2%</text>
+<circle cx="205" cy="131" r="5" fill="#555555"/><text x="216" y="135" font-size="12" fill="#434d58">C 12.4%</text>
 </svg>
